@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R36S Starter Guide & User Manual: Controls, Hotkeys, and Troubleshooting</title>
+    <meta name="description" content="The ultimate comprehensive guide for the R36S / RetroSnap. Includes essential ArkOS hotkeys, safe shutdown protocols, battery tips, and a printable field manual.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- SHARED STYLES --- */
+        body { font-family: 'JetBrains Mono', monospace; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body { margin: 0; padding: 0; background-color: #111827 !important; color: white !important; }
+            .page-break { page-break-after: always; break-after: page; display: block; height: 0; }
+            .no-print { display: none !important; }
+            #interactive-companion-container { display: none !important; }
+            #manual-container { display: block !important; }
+            /* Force background colors to print */
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            
+            /* Reset mobile overrides for print */
+            .manual-page { height: 297mm !important; padding: 2rem !important; overflow: hidden !important; }
+            .manual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .shutdown-flow { flex-direction: row !important; }
+            .shutdown-arrow { transform: rotate(0deg) !important; }
+        }
+
+        /* --- MANUAL SPECIFIC STYLES --- */
+        .key-cap {
+            display: inline-block;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            background: #374151;
+            border-bottom: 2px solid #000;
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.75rem;
+            min-width: 24px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .key-cap-fn { background: #ca8a04; color: black; border-bottom: 2px solid #854d0e; }
+        .key-cap-sel { background: #2563eb; border-bottom: 2px solid #1e3a8a; }
+
+        .tech-border {
+            border: 1px solid #374151;
+            position: relative;
+        }
+        .tech-border::after {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px;
+            width: 10px; height: 10px;
+            border-top: 2px solid #6b7280;
+            border-left: 2px solid #6b7280;
+        }
+        .tech-border::before {
+            content: '';
+            position: absolute;
+            bottom: -1px; right: -1px;
+            width: 10px; height: 10px;
+            border-bottom: 2px solid #6b7280;
+            border-right: 2px solid #6b7280;
+        }
+
+        /* --- INTERACTIVE TOGGLE STYLES --- */
+        .mode-btn.active {
+            background-color: #8b5cf6; /* Purple 500 */
+            color: white;
+            border-color: #7c3aed;
+        }
+        .hidden-view {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen text-sm">
+
+    <div class="relative z-50 w-full flex justify-center pt-4 pb-2 md:fixed md:w-auto md:top-4 md:right-4 md:p-0 no-print">
+        <div class="flex bg-gray-800 rounded-lg p-1 border border-gray-600 shadow-2xl">
+            <button onclick="switchMode('manual')" id="btn-manual" class="mode-btn active px-3 py-1 rounded text-xs font-bold mr-1 text-gray-400 hover:text-white transition-colors">
+                FIELD MANUAL
+            </button>
+            <button onclick="switchMode('interactive')" id="btn-interactive" class="mode-btn px-3 py-1 rounded text-xs font-bold text-gray-400 hover:text-white transition-colors flex items-center gap-1">
+                <i data-lucide="smartphone" class="w-3 h-3"></i> COMPANION
+            </button>
+        </div>
+    </div>
+
+    <div id="manual-container">
+        <div class="manual-page w-full md:max-w-[210mm] mx-auto bg-gray-900 p-4 md:p-8 h-auto md:h-[297mm] flex flex-col relative overflow-visible md:overflow-hidden box-border mb-8 md:mb-0">
+            
+            <header class="border-b-4 border-purple-500 pb-2 mb-6 flex justify-between items-end">
+                <div>
+                    <h1 class="text-3xl md:text-5xl font-bold text-white tracking-tighter leading-none">R36S <span class="text-purple-400">OPERATOR</span></h1>
+                    <p class="text-gray-400 text-xs mt-1 tracking-widest">ARKOS 2.0 // EMULATIONSTATION // RETROARCH</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl md:text-4xl font-bold text-gray-700">PG.01</div>
+                    <div class="text-xs text-purple-400 font-bold bg-gray-800 px-2 py-1">INPUT MAP</div>
+                </div>
+            </header>
+
+            <div class="manual-grid grid grid-cols-1 md:grid-cols-2 gap-6 flex-grow h-full">
+                
+                <div class="flex flex-col gap-4">
+                    <div class="bg-gray-800 p-4 rounded-lg border-l-4 border-green-500 shadow-lg relative">
+                        <div class="absolute top-2 right-2 text-[10px] text-green-500 border border-green-500 px-1 rounded">ACTIVE: IN-GAME</div>
+                        <h2 class="text-2xl text-green-400 mb-2">HOTKEY COMMANDS</h2>
+                        <p class="text-[10px] text-gray-400 mb-4 border-b border-gray-700 pb-2 leading-tight">
+                            Commands bypass the game to control the emulator core. The <span class="text-blue-400 font-bold">SELECT</span> button is the modifier.
+                        </p>
+
+                        <table class="w-full text-xs">
+                            <thead>
+                                <tr class="text-left text-gray-500 text-[10px]">
+                                    <th class="pb-2 pl-1">COMBO</th>
+                                    <th class="pb-2">SYSTEM ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody class="space-y-4">
+                                <tr class="bg-green-900/20 border-l-2 border-green-500">
+                                    <td class="py-3 pl-2">
+                                        <span class="key-cap key-cap-sel">SELECT</span> + <span class="key-cap">START</span>
+                                    </td>
+                                    <td class="py-3 font-bold text-white">
+                                        EXIT GAME<br><span class="text-[9px] text-gray-400 font-normal uppercase">Press Twice</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-700/50">
+                                    <td class="py-2 pl-2">
+                                        <span class="key-cap key-cap-sel">SELECT</span> + <span class="key-cap">X</span>
+                                    </td>
+                                    <td class="py-2 text-gray-300">RetroArch Menu</td>
+                                </tr>
+                                <tr class="border-b border-gray-700/50">
+                                    <td class="py-2 pl-2">
+                                        <span class="key-cap key-cap-sel">SELECT</span> + <span class="key-cap">R1</span>
+                                    </td>
+                                    <td class="py-2 text-purple-300">Save State (Quick)</td>
+                                </tr>
+                                <tr class="border-b border-gray-700/50">
+                                    <td class="py-2 pl-2">
+                                        <span class="key-cap key-cap-sel">SELECT</span> + <span class="key-cap">L1</span>
+                                    </td>
+                                    <td class="py-2 text-purple-300">Load State (Quick)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pl-2">
+                                        <span class="key-cap key-cap-sel">SELECT</span> + <span class="key-cap text-lg leading-3">←/→</span>
+                                    </td>
+                                    <td class="py-2 text-gray-400">Change Save Slot</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="tech-border bg-gray-800/50 p-4">
+                        <h2 class="text-xl text-gray-300 mb-2">HARDWARE OVERRIDES</h2>
+                        <ul class="text-xs space-y-3">
+                            <li class="flex justify-between items-center border-b border-gray-700 pb-2">
+                                <span class="text-gray-400">Brightness Control</span>
+                                <span><span class="key-cap key-cap-fn">FN</span> + <span class="key-cap">VOL +/-</span></span>
+                            </li>
+                            <li class="flex justify-between items-center border-b border-gray-700 pb-2">
+                                <span class="text-gray-400">Volume Control</span>
+                                <span><span class="key-cap">VOL +</span> / <span class="key-cap">VOL -</span></span>
+                            </li>
+                            <li class="flex justify-between items-center">
+                                <span class="text-gray-400">Force Reset</span>
+                                <span class="text-red-400 font-bold text-[10px] uppercase">Hold Power 10s</span>
+                            </li>
+                        </ul>
+                        <div class="mt-2 text-[9px] text-gray-500 italic">
+                            *FN button is exclusively for hardware toggles on most OS images.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <div class="bg-gray-800 p-4 rounded-lg border-l-4 border-blue-500 shadow-lg relative">
+                        <div class="absolute top-2 right-2 text-[10px] text-blue-500 border border-blue-500 px-1 rounded">ACTIVE: MENU</div>
+                        <h2 class="text-2xl text-blue-400 mb-2">MENU NAVIGATION</h2>
+                        <p class="text-[10px] text-gray-400 mb-4 border-b border-gray-700 pb-2 leading-tight">
+                            Standard navigation within EmulationStation (Game Lists).
+                        </p>
+
+                        <table class="w-full text-xs">
+                            <tbody class="space-y-3">
+                                <tr class="border-b border-gray-700/50">
+                                    <td class="py-2 w-1/3 pl-2"><span class="key-cap">A</span></td>
+                                    <td class="py-2 text-gray-300">Select / Launch / Confirm</td>
+                                </tr>
+                                <tr class="border-b border-gray-700/50">
+                                    <td class="py-2 pl-2"><span class="key-cap">B</span></td>
+                                    <td class="py-2 text-gray-300">Back / Cancel</td>
+                                </tr>
+                                <tr class="bg-blue-900/20 border-l-2 border-blue-500">
+                                    <td class="py-2 pl-2"><span class="key-cap">START</span></td>
+                                    <td class="py-2 font-bold text-white">MAIN MENU <span class="text-[9px] font-normal text-gray-400 ml-1">(Quit/Shutdown)</span></td>
+                                </tr>
+                                <tr class="border-b border-gray-700/50">
+                                    <td class="py-2 pl-2"><span class="key-cap">SELECT</span></td>
+                                    <td class="py-2 text-gray-300">View Options / Screensaver</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pl-2"><span class="key-cap">Y</span></td>
+                                    <td class="py-2 text-yellow-200">Add to Favorites</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex-grow bg-gray-800 rounded-lg border border-gray-700 p-4 flex flex-col items-center justify-center">
+                        <div class="relative w-48 h-64 bg-gray-900 rounded-xl border-2 border-gray-600 shadow-xl flex flex-col items-center p-3">
+                            <div class="w-full h-32 bg-black border border-gray-700 rounded mb-4 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(68,68,68,.2)_50%,transparent_75%,transparent_100%)] bg-[length:4px_4px]"></div>
+                            </div>
+                            
+                            <div class="w-full flex justify-between px-2 mb-4">
+                                <div class="w-12 h-12 bg-gray-800 rounded-full border border-gray-600 relative">
+                                    <div class="absolute top-1 left-4 w-4 h-10 bg-black rounded-sm"></div>
+                                    <div class="absolute top-4 left-1 w-10 h-4 bg-black rounded-sm"></div>
+                                </div>
+                                <div class="w-12 h-12 relative">
+                                    <div class="absolute top-0 left-4 text-[8px] text-gray-400 font-bold">X</div>
+                                    <div class="absolute bottom-0 left-4 text-[8px] text-gray-400 font-bold">B</div>
+                                    <div class="absolute top-4 left-0 text-[8px] text-gray-400 font-bold">Y</div>
+                                    <div class="absolute top-4 right-0 text-[8px] text-purple-400 font-bold">A</div>
+                                </div>
+                            </div>
+
+                            <div class="w-full flex justify-center gap-2">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-8 h-2 bg-blue-900 rounded-full mb-1 border border-blue-700"></div>
+                                    <span class="text-[6px] uppercase text-blue-400 font-bold">Select</span>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <div class="w-6 h-6 rounded-full bg-yellow-700 border border-yellow-500 mb-1 flex items-center justify-center text-[6px] text-black font-bold">FN</div>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <div class="w-8 h-2 bg-gray-700 rounded-full mb-1 border border-gray-500"></div>
+                                    <span class="text-[6px] uppercase text-gray-400 font-bold">Start</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest">R36S BUTTON TOPOLOGY</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <div class="manual-page w-full md:max-w-[210mm] mx-auto bg-gray-900 p-4 md:p-8 h-auto md:h-[297mm] flex flex-col relative overflow-visible md:overflow-hidden box-border">
+            
+            <header class="border-b-4 border-red-500 pb-2 mb-6 flex justify-between items-end">
+                <div>
+                    <h1 class="text-3xl md:text-5xl font-bold text-white tracking-tighter leading-none">SYSTEM <span class="text-red-500">CRITICAL</span></h1>
+                    <p class="text-gray-400 text-xs mt-1 tracking-widest">DIAGNOSTICS // STORAGE // POWER SAFETY</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl md:text-4xl font-bold text-gray-700">PG.02</div>
+                    <div class="text-xs text-red-500 font-bold bg-gray-800 px-2 py-1">HARDWARE LOGIC</div>
+                </div>
+            </header>
+
+            <div class="manual-grid grid grid-cols-1 md:grid-cols-2 gap-6 flex-grow h-full content-start">
+                
+                <div class="col-span-1 md:col-span-2 bg-gray-800 rounded-xl p-6 border border-gray-700 relative overflow-hidden mb-2">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="white"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+                    </div>
+                    
+                    <h2 class="text-3xl text-red-500 mb-2 font-bold">SHUTDOWN PROTOCOL</h2>
+                    <p class="text-gray-300 mb-6 max-w-2xl text-xs">
+                        <strong class="text-white">CRITICAL WARNING:</strong> The R36S OS (Linux) constantly writes metadata to the SD card. Cutting power via the button acts as a "hard crash" and will corrupt the file system.
+                    </p>
+
+                    <div class="shutdown-flow flex flex-col md:flex-row justify-between items-center md:items-start gap-4">
+                        <div class="w-full md:flex-1 text-center group border border-gray-700 p-3 rounded bg-gray-900/50">
+                            <div class="text-xs text-green-400 font-bold mb-1">STEP 1</div>
+                            <h4 class="font-bold text-sm text-white">EXIT GAME</h4>
+                            <p class="text-[10px] text-gray-400 mt-1"><span class="key-cap-sel px-1 rounded text-white bg-blue-600">SEL</span> + <span class="key-cap px-1 rounded">START</span> (x2)</p>
+                        </div>
+                        <div class="shutdown-arrow self-center text-gray-600 rotate-90 md:rotate-0">➜</div>
+                        <div class="w-full md:flex-1 text-center group border border-gray-700 p-3 rounded bg-gray-900/50">
+                            <div class="text-xs text-blue-400 font-bold mb-1">STEP 2</div>
+                            <h4 class="font-bold text-sm text-white">MAIN MENU</h4>
+                            <p class="text-[10px] text-gray-400 mt-1">Press <span class="key-cap px-1 rounded">START</span></p>
+                        </div>
+                        <div class="shutdown-arrow self-center text-gray-600 rotate-90 md:rotate-0">➜</div>
+                        <div class="w-full md:flex-1 text-center group border border-gray-700 p-3 rounded bg-gray-900/50">
+                            <div class="text-xs text-red-400 font-bold mb-1">STEP 3</div>
+                            <h4 class="font-bold text-sm text-white">QUIT</h4>
+                            <p class="text-[10px] text-gray-400 mt-1">Select "Shutdown"</p>
+                        </div>
+                        <div class="shutdown-arrow self-center text-gray-600 rotate-90 md:rotate-0">➜</div>
+                        <div class="w-full md:flex-1 text-center group border border-gray-700 p-3 rounded bg-gray-900/50">
+                            <div class="text-xs text-purple-400 font-bold mb-1">STEP 4</div>
+                            <h4 class="font-bold text-sm text-white">WAIT</h4>
+                            <p class="text-[10px] text-gray-400 mt-1">LED Off / Screen Black</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <div class="tech-border bg-gray-800 p-4 h-full">
+                        <h3 class="text-lg text-white mb-3 border-b border-gray-600 pb-1">STORAGE ARCHITECTURE</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="w-8 h-10 bg-gray-700 rounded border border-gray-500 flex items-center justify-center text-[10px] font-bold text-purple-400">TF1</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">OS SLOT (Right Side)</h4>
+                                    <p class="text-[10px] text-gray-400 leading-tight">
+                                        Strictly for the Operating System (ArkOS). Contains boot partitions (`BOOT`, `EASYROMS`).
+                                        <br><span class="text-red-400">DO NOT FORMAT WINDOWS POPUPS.</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="w-8 h-10 bg-gray-700 rounded border border-gray-500 flex items-center justify-center text-[10px] font-bold text-yellow-400">TF2</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">GAME SLOT (Left Side)</h4>
+                                    <p class="text-[10px] text-gray-400 leading-tight">
+                                        Optional. Dedicated for ROMs only. Formatted as exFAT usually. Allows for easy transfer of games without touching the OS files.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-red-900/20 p-2 border border-red-800 rounded">
+                                <h4 class="text-[10px] text-red-400 font-bold uppercase mb-1">Stock Card Warning</h4>
+                                <p class="text-[10px] text-gray-400 leading-tight">
+                                    The generic SD card provided in the box has an extremely high failure rate (approx 2 weeks).
+                                    <br><strong>ACTION:</strong> Clone to SanDisk/Samsung immediately.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <div class="tech-border bg-gray-800 p-4 h-full">
+                        <h3 class="text-lg text-white mb-3 border-b border-gray-600 pb-1">POWER & LED DIAGNOSTICS</h3>
+                        
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="bg-gray-900 p-2 rounded text-center">
+                                <div class="w-3 h-3 bg-red-600 rounded-full mx-auto mb-1 shadow-[0_0_8px_red]"></div>
+                                <span class="text-[10px] font-bold text-gray-300">RED</span>
+                                <p class="text-[9px] text-gray-500">Charging Active</p>
+                            </div>
+                            <div class="bg-gray-900 p-2 rounded text-center">
+                                <div class="w-3 h-3 bg-gray-700 border border-gray-500 rounded-full mx-auto mb-1"></div>
+                                <span class="text-[10px] font-bold text-gray-300">OFF (Plugged)</span>
+                                <p class="text-[9px] text-gray-500">Battery Full</p>
+                            </div>
+                            <div class="bg-gray-900 p-2 rounded text-center">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full mx-auto mb-1 shadow-[0_0_8px_blue]"></div>
+                                <span class="text-[10px] font-bold text-gray-300">BLUE</span>
+                                <p class="text-[9px] text-gray-500">System On</p>
+                            </div>
+                            <div class="bg-gray-900 p-2 rounded text-center">
+                                <div class="w-3 h-3 bg-purple-500 rounded-full mx-auto mb-1 shadow-[0_0_8px_purple]"></div>
+                                <span class="text-[10px] font-bold text-gray-300">PURPLE</span>
+                                <p class="text-[9px] text-gray-500">On + Charging</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="text-xs font-bold text-white border-b border-gray-700 pb-1">CHARGING RULES</h4>
+                            <div class="flex justify-between items-center text-[10px]">
+                                <span class="text-gray-400">Cable Type</span>
+                                <span class="text-green-400 font-bold">USB-A to USB-C ONLY</span>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px]">
+                                <span class="text-gray-400">Block Rating</span>
+                                <span class="text-green-400 font-bold">5V / 1.5A or 2A</span>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px]">
+                                <span class="text-gray-400">C-to-C Fast Charge</span>
+                                <span class="text-red-500 font-bold">NOT SUPPORTED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-1 md:col-span-2 tech-border bg-gray-800 p-4 mt-2">
+                    <h3 class="text-lg text-white mb-2 border-b border-gray-600 pb-1">QUICK TROUBLESHOOTING</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">Black Screen / Blue LED</strong>
+                            <p class="text-gray-400 text-[10px] leading-relaxed">System is likely asleep or frozen. Tap Power once. If no response, hold Power 10s. If persistent, check `.dtb` files on SD card.</p>
+                        </div>
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">Controls Swapped?</strong>
+                            <p class="text-gray-400 text-[10px] leading-relaxed">Menu uses Nintendo layout (A=Right, B=Down). Emulators may use Xbox layout. Remap in RetroArch Menu (<span class="key-cap-sel px-1 rounded text-white text-[8px]">SEL</span> + <span class="key-cap px-1 rounded text-[8px]">X</span>).</p>
+                        </div>
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">No Sound?</strong>
+                            <p class="text-gray-400 text-[10px] leading-relaxed">Check volume wheel. If using headphones, unplug/replug. Ensure <span class="key-cap-fn px-1 rounded bg-yellow-600 text-[8px]">FN</span> is not stuck.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="interactive-companion-container" class="hidden-view">
+        <div class="min-h-screen bg-gray-900 text-gray-100 font-sans pb-24">
+      
+            <header class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-40 shadow-lg">
+                <div class="max-w-2xl mx-auto flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center shadow-[0_0_10px_rgba(147,51,234,0.5)]">
+                            <i data-lucide="gamepad-2" class="text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-bold text-lg leading-tight">R36S Companion</h1>
+                            <p class="text-xs text-purple-400">Quick Reference Guide</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="px-2 py-1 bg-gray-900 rounded text-xs text-green-400 border border-green-900 flex items-center gap-1">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> Ready
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-2xl mx-auto p-4 space-y-6">
+
+                <div id="tab-controls" class="space-y-6">
+                    
+                    <div class="bg-gray-800 rounded-xl p-4 shadow-xl border border-gray-700 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 opacity-50"></div>
+                        
+                        <div class="flex justify-center mb-6">
+                            <div class="bg-gray-900 p-1 rounded-lg inline-flex relative">
+                                <button onclick="setControlContext('game')" id="btn-context-game" class="px-4 py-2 rounded-md text-sm font-bold transition-all relative z-10 text-white">In-Game</button>
+                                <button onclick="setControlContext('menu')" id="btn-context-menu" class="px-4 py-2 rounded-md text-sm font-bold transition-all relative z-10 text-gray-500 hover:text-gray-300">Menu</button>
+                                <div id="context-slider" class="absolute top-1 bottom-1 w-[50%] bg-purple-600 rounded shadow-lg transition-all duration-300 left-[2%]"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-6">
+                            <div class="flex justify-between w-full px-8 -mb-2">
+                                <div class="w-20 h-6 bg-gray-600 rounded-t-lg border-t border-gray-500 text-[10px] flex items-center justify-center text-gray-300">L1 / L2</div>
+                                <div class="w-20 h-6 bg-gray-600 rounded-t-lg border-t border-gray-500 text-[10px] flex items-center justify-center text-gray-300">R1 / R2</div>
+                            </div>
+
+                            <div class="bg-gray-700/50 w-full rounded-2xl p-4 border border-gray-600 flex justify-between items-center relative">
+                                <div class="flex-1 flex justify-center">
+                                    <div class="relative w-24 h-24">
+                                        <div class="absolute top-0 left-8 w-8 h-8 bg-gray-800 rounded-t border-t border-l border-r border-gray-600"></div>
+                                        <div class="absolute bottom-0 left-8 w-8 h-8 bg-gray-800 rounded-b border-b border-l border-r border-gray-600"></div>
+                                        <div class="absolute left-0 top-8 w-8 h-8 bg-gray-800 rounded-l border-l border-t border-b border-gray-600"></div>
+                                        <div class="absolute right-0 top-8 w-8 h-8 bg-gray-800 rounded-r border-r border-t border-b border-gray-600"></div>
+                                        <div class="absolute top-8 left-8 w-8 h-8 bg-gray-800 z-10"></div>
+                                    </div>
+                                </div>
+
+                                <div class="w-32 h-24 bg-black rounded border-4 border-gray-800 flex items-center justify-center relative shadow-inner mx-2">
+                                    <div class="text-center">
+                                        <span id="screen-status-text" class="text-xs font-mono text-green-500">RUNNING</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex-1 flex justify-center items-center">
+                                    <div class="grid grid-cols-3 gap-1 w-24 h-24 rotate-12">
+                                        <div></div>
+                                        <div class="flex items-center justify-center rounded-full shadow-lg border-b-4 border-black font-bold text-xs text-gray-200 bg-gray-700 w-8 h-8">X</div>
+                                        <div></div>
+                                        <div class="flex items-center justify-center rounded-full shadow-lg border-b-4 border-black font-bold text-xs text-gray-200 bg-gray-700 w-8 h-8">Y</div>
+                                        <div></div>
+                                        <div class="flex items-center justify-center rounded-full shadow-lg border-b-4 border-black font-bold text-xs text-gray-200 bg-purple-700 border-purple-900 w-8 h-8">A</div>
+                                        <div></div>
+                                        <div class="flex items-center justify-center rounded-full shadow-lg border-b-4 border-black font-bold text-xs text-gray-200 bg-purple-700 border-purple-900 w-8 h-8">B</div>
+                                        <div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 w-full justify-center px-8">
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-12 h-4 bg-gray-900 rounded-full border border-gray-600 shadow-inner"></div>
+                                    <span class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Select</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-8 h-8 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center text-[8px] font-bold text-gray-400 shadow-lg">FN</div>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-12 h-4 bg-gray-900 rounded-full border border-gray-600 shadow-inner"></div>
+                                    <span class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Start</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 shadow-lg">
+                        <div class="bg-gray-900/50 p-4 border-b border-gray-700">
+                            <h3 id="controls-title" class="text-lg font-bold text-white flex items-center gap-2">
+                                </h3>
+                            <p id="controls-desc" class="text-sm text-gray-400">
+                                </p>
+                        </div>
+                        <div id="controls-list" class="divide-y divide-gray-700">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="tab-system" class="space-y-6 hidden-view">
+                    
+                    <div class="bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-red-400 flex items-center gap-2">
+                                <i data-lucide="power" size="20"></i> Safe Shutdown Protocol
+                            </h2>
+                            <button onclick="resetShutdownWizard()" class="text-xs text-gray-400 underline hover:text-white">Reset Guide</button>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <div class="h-2 bg-gray-700 rounded-full">
+                                <div id="wizard-progress" class="h-2 bg-red-500 rounded-full transition-all duration-300" style="width: 16%"></div>
+                            </div>
+                            <p id="wizard-step-count" class="text-right text-xs text-gray-500 mt-1">Step 1 of 6</p>
+                        </div>
+
+                        <div class="bg-gray-900/50 p-6 rounded-lg min-h-[160px] flex flex-col justify-center items-center text-center border border-gray-700 mb-6">
+                            <h3 id="wizard-title" class="text-lg font-bold text-white mb-2">Pause & Exit</h3>
+                            <p id="wizard-desc" class="text-gray-300">First, exit any running game by pressing SELECT + START twice.</p>
+                        </div>
+
+                        <div class="flex justify-between gap-4">
+                            <button id="wizard-prev" onclick="moveWizard(-1)" disabled class="flex-1 py-3 rounded-lg font-bold bg-gray-700 text-gray-500">Back</button>
+                            <button id="wizard-next" onclick="moveWizard(1)" class="flex-1 py-3 rounded-lg font-bold bg-blue-600 text-white hover:bg-blue-500">Next Step</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700">
+                        <h2 class="text-xl font-bold text-yellow-400 flex items-center gap-2 mb-4">
+                            <i data-lucide="battery-charging" size="20"></i> Battery & Charging
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-red-900/20 border border-red-500/50 p-4 rounded-lg">
+                                <h4 class="text-red-400 font-bold text-sm mb-2 flex items-center gap-2"><i data-lucide="x" size="16"></i> DON'T USE</h4>
+                                <ul class="text-xs text-gray-300 space-y-2">
+                                    <li>• Fast Chargers (PD/USB-C to C)</li>
+                                    <li>• High Wattage Phone Bricks</li>
+                                    <li>• Charging while playing (Overheat risk)</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-900/20 border border-green-500/50 p-4 rounded-lg">
+                                <h4 class="text-green-400 font-bold text-sm mb-2 flex items-center gap-2"><i data-lucide="check-circle" size="16"></i> DO USE</h4>
+                                <ul class="text-xs text-gray-300 space-y-2">
+                                    <li>• USB-A to USB-C Cable</li>
+                                    <li>• 5V 1.5A or 5V 2A Adapter</li>
+                                    <li>• Computer USB Port (Slow but safe)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-gray-700/30 p-3 rounded text-xs text-gray-400 text-center">
+                            Note: If the LED is Red, it's charging. If off, it's full (or disconnected).
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700">
+                        <h2 class="text-xl font-bold text-blue-400 flex items-center gap-2 mb-4">
+                            <i data-lucide="alert-triangle" size="20"></i> Troubleshooting
+                        </h2>
+                        <div class="space-y-3">
+                            <details class="group bg-gray-900/50 rounded-lg">
+                                <summary class="cursor-pointer p-4 font-bold text-sm text-gray-200 flex justify-between items-center">
+                                    Screen is black but light is on?
+                                    <i data-lucide="chevron-right" size="16" class="group-open:rotate-90 transition-transform"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-gray-400 leading-relaxed">
+                                    The system might be sleeping or froze. Try clicking Power once (Sleep wake). If frozen, hold Power for 10s to force shutdown (Emergency only). Check battery charge.
+                                </div>
+                            </details>
+                            <details class="group bg-gray-900/50 rounded-lg">
+                                <summary class="cursor-pointer p-4 font-bold text-sm text-gray-200 flex justify-between items-center">
+                                    Lost my save game?
+                                    <i data-lucide="chevron-right" size="16" class="group-open:rotate-90 transition-transform"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-gray-400 leading-relaxed">
+                                    Did you exit properly? Using the Power button to quit often fails to write the save file from RAM to SD card. Always use Select + Start twice to exit.
+                                </div>
+                            </details>
+                            <details class="group bg-gray-900/50 rounded-lg">
+                                <summary class="cursor-pointer p-4 font-bold text-sm text-gray-200 flex justify-between items-center">
+                                    Buttons are swapped (A/B)?
+                                    <i data-lucide="chevron-right" size="16" class="group-open:rotate-90 transition-transform"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-gray-400 leading-relaxed">
+                                    EmulationStation uses "Nintendo Layout" (A is Right, B is Down). Some emulators might default to "Xbox Layout". You can usually remap this in the RetroArch menu (Select + X).
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <nav class="fixed bottom-0 left-0 w-full bg-gray-800 border-t border-gray-700 pb-safe z-50">
+                <div class="max-w-2xl mx-auto flex justify-around">
+                    <button onclick="switchTab('controls')" id="nav-btn-controls" class="flex-1 py-4 flex flex-col items-center gap-1 transition-colors text-purple-400 bg-gray-700/50">
+                        <i data-lucide="gamepad-2" size="20"></i>
+                        <span class="text-[10px] font-bold uppercase">Controls</span>
+                    </button>
+                    <button onclick="switchTab('system')" id="nav-btn-system" class="flex-1 py-4 flex flex-col items-center gap-1 transition-colors text-gray-500 hover:text-gray-300">
+                        <i data-lucide="power" size="20"></i>
+                        <span class="text-[10px] font-bold uppercase">System</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // --- Data Definitions ---
+        const controlsData = {
+            game: {
+                title: "In-Game (RetroArch)",
+                desc: "Commands used while playing emulators.",
+                icon: "gamepad-2",
+                color: "text-purple-400",
+                list: [
+                    { buttons: ["SELECT", "START"], action: "Exit Game", note: "Press twice quickly to return to menu" },
+                    { buttons: ["SELECT", "X"], action: "RetroArch Menu", note: "Opens advanced settings" },
+                    { buttons: ["SELECT", "R1"], action: "Save State", note: "Quick save current progress" },
+                    { buttons: ["SELECT", "L1"], action: "Load State", note: "Quick load last save" },
+                    { buttons: ["SELECT", "Right"], action: "Next Save Slot", note: "Move to next save file slot" },
+                    { buttons: ["SELECT", "Left"], action: "Prev Save Slot", note: "Move to previous save file slot" },
+                    { buttons: ["FN", "Vol +/-"], action: "Brightness", note: "Adjust screen brightness" }
+                ]
+            },
+            menu: {
+                title: "System Menu (EmulationStation)",
+                desc: "Navigation within the game lists and OS.",
+                icon: "menu",
+                color: "text-blue-400",
+                list: [
+                    { buttons: ["A"], action: "Select / Open", note: "Enter folder or launch game" },
+                    { buttons: ["B"], action: "Back", note: "Go back one menu level" },
+                    { buttons: ["START"], action: "Main Menu", note: "Access UI settings, Quit menu" },
+                    { buttons: ["SELECT"], action: "Options Menu", note: "Game-specific options / Screensaver" },
+                    { buttons: ["Y"], action: "Favorites", note: "Add current game to favorites" },
+                    { buttons: ["X"], action: "Random Game", note: "Selects a random game from list" }
+                ]
+            }
+        };
+
+        const shutdownSteps = [
+            { title: "Pause & Exit", desc: "First, exit any running game by pressing SELECT + START twice." },
+            { title: "Open Main Menu", desc: "In the game list, press the START button to open the Main Menu." },
+            { title: "Select Quit", desc: "Scroll down to 'QUIT' and press A." },
+            { title: "Shutdown System", desc: "Select 'SHUTDOWN SYSTEM' (Not Restart). Confirm with A." },
+            { title: "Wait for Black", desc: "Wait until screen is black and green LED turns off (or stays static depending on OS version)." },
+            { title: "Power Button", desc: "Press the Power button on the side once to fully cut battery power." }
+        ];
+
+        let currentWizardStep = 0;
+
+        // --- View Switching Logic ---
+        function switchMode(mode) {
+            const manualContainer = document.getElementById('manual-container');
+            const interactiveContainer = document.getElementById('interactive-companion-container');
+            const btnManual = document.getElementById('btn-manual');
+            const btnInteractive = document.getElementById('btn-interactive');
+
+            if (mode === 'manual') {
+                manualContainer.style.display = 'block';
+                interactiveContainer.style.display = 'none';
+                btnManual.classList.add('active');
+                btnInteractive.classList.remove('active');
+            } else {
+                manualContainer.style.display = 'none';
+                interactiveContainer.style.display = 'block';
+                btnManual.classList.remove('active');
+                btnInteractive.classList.add('active');
+                
+                // Init defaults for interactive
+                setControlContext('game');
+            }
+        }
+
+        // --- Interactive App Logic ---
+        function switchTab(tabName) {
+            const tabControls = document.getElementById('tab-controls');
+            const tabSystem = document.getElementById('tab-system');
+            const btnControls = document.getElementById('nav-btn-controls');
+            const btnSystem = document.getElementById('nav-btn-system');
+
+            if (tabName === 'controls') {
+                tabControls.classList.remove('hidden-view');
+                tabSystem.classList.add('hidden-view');
+                
+                btnControls.classList.add('text-purple-400', 'bg-gray-700/50');
+                btnControls.classList.remove('text-gray-500', 'hover:text-gray-300');
+                
+                btnSystem.classList.remove('text-purple-400', 'bg-gray-700/50');
+                btnSystem.classList.add('text-gray-500', 'hover:text-gray-300');
+            } else {
+                tabControls.classList.add('hidden-view');
+                tabSystem.classList.remove('hidden-view');
+
+                btnControls.classList.remove('text-purple-400', 'bg-gray-700/50');
+                btnControls.classList.add('text-gray-500', 'hover:text-gray-300');
+
+                btnSystem.classList.add('text-purple-400', 'bg-gray-700/50');
+                btnSystem.classList.remove('text-gray-500', 'hover:text-gray-300');
+            }
+        }
+
+        function setControlContext(context) {
+            if (!controlsData || !controlsData[context]) return;
+
+            const data = controlsData[context];
+            const btnGame = document.getElementById('btn-context-game');
+            const btnMenu = document.getElementById('btn-context-menu');
+            const slider = document.getElementById('context-slider');
+            const screenText = document.getElementById('screen-status-text');
+
+            // Button Styles
+            if (context === 'game') {
+                btnGame.classList.add('text-white');
+                btnGame.classList.remove('text-gray-500');
+                btnMenu.classList.remove('text-white');
+                btnMenu.classList.add('text-gray-500');
+                slider.style.left = '2%';
+                screenText.innerText = "RUNNING";
+                screenText.className = "text-xs font-mono text-green-500";
+            } else {
+                btnGame.classList.remove('text-white');
+                btnGame.classList.add('text-gray-500');
+                btnMenu.classList.add('text-white');
+                btnMenu.classList.remove('text-gray-500');
+                slider.style.left = '48%';
+                screenText.innerText = "SYSTEM";
+                screenText.className = "text-xs font-mono text-blue-500";
+            }
+
+            // Populate Content
+            const titleEl = document.getElementById('controls-title');
+            titleEl.innerHTML = `<i data-lucide="${data.icon}" class="${data.color} mr-2"></i> ${data.title}`;
+            document.getElementById('controls-desc').innerText = data.desc;
+            
+            // Re-init icon safely
+            if (window.lucide) lucide.createIcons();
+
+            // Populate List
+            const listContainer = document.getElementById('controls-list');
+            listContainer.innerHTML = '';
+            
+            data.list.forEach(item => {
+                const row = document.createElement('div');
+                row.className = "p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-gray-700/30 transition-colors";
+                
+                // Buttons HTML
+                let buttonsHtml = '';
+                item.buttons.forEach((btn, idx) => {
+                    buttonsHtml += `<span class="px-2 py-1 bg-gray-700 rounded text-xs font-bold text-white border-b-2 border-black shadow-sm min-w-[24px] text-center inline-block">${btn}</span>`;
+                    if (idx < item.buttons.length - 1) buttonsHtml += `<span class="text-gray-500 text-xs mx-1">+</span>`;
+                });
+
+                row.innerHTML = `
+                    <div class="flex items-center flex-wrap gap-y-2">
+                        ${buttonsHtml}
+                    </div>
+                    <div class="flex-1 sm:text-right">
+                        <span class="text-sm font-bold text-gray-200 block">${item.action}</span>
+                        <span class="text-xs text-gray-500">${item.note}</span>
+                    </div>
+                `;
+                listContainer.appendChild(row);
+            });
+        }
+
+        // --- Wizard Logic ---
+        function renderWizard() {
+            const step = shutdownSteps[currentWizardStep];
+            document.getElementById('wizard-title').innerText = step.title;
+            document.getElementById('wizard-desc').innerText = step.desc;
+            
+            // Progress Bar
+            const progress = ((currentWizardStep + 1) / shutdownSteps.length) * 100;
+            document.getElementById('wizard-progress').style.width = `${progress}%`;
+            document.getElementById('wizard-step-count').innerText = `Step ${currentWizardStep + 1} of ${shutdownSteps.length}`;
+
+            // Buttons
+            const btnPrev = document.getElementById('wizard-prev');
+            const btnNext = document.getElementById('wizard-next');
+
+            btnPrev.disabled = currentWizardStep === 0;
+            if (currentWizardStep === 0) {
+                btnPrev.classList.replace('text-white', 'text-gray-500');
+                btnPrev.classList.remove('hover:bg-gray-600');
+            } else {
+                btnPrev.classList.replace('text-gray-500', 'text-white');
+                btnPrev.classList.add('hover:bg-gray-600');
+            }
+
+            if (currentWizardStep === shutdownSteps.length - 1) {
+                btnNext.innerText = "Done";
+                btnNext.classList.replace('bg-blue-600', 'bg-green-600');
+                btnNext.classList.replace('hover:bg-blue-500', 'hover:bg-green-500');
+            } else {
+                btnNext.innerText = "Next Step";
+                btnNext.classList.replace('bg-green-600', 'bg-blue-600');
+                btnNext.classList.replace('hover:bg-green-500', 'hover:bg-blue-500');
+            }
+        }
+
+        function moveWizard(direction) {
+            const nextStep = currentWizardStep + direction;
+            if (nextStep >= 0 && nextStep < shutdownSteps.length) {
+                currentWizardStep = nextStep;
+                renderWizard();
+            }
+        }
+
+        function resetShutdownWizard() {
+            currentWizardStep = 0;
+            renderWizard();
+        }
+
+        // --- Initialization ---
+        window.onload = function() {
+            if (window.lucide) {
+                lucide.createIcons();
+            } else {
+                console.warn("Lucide icons failed to load.");
+            }
+            renderWizard();
+            setControlContext('game'); 
+        };
+    </script>
+</body>
+</html>
