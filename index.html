@@ -5,6 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>R36S Starter Guide & User Manual: Controls, Hotkeys, and Troubleshooting</title>
     <meta name="description" content="The ultimate comprehensive guide for the R36S / RetroSnap. Includes essential ArkOS hotkeys, safe shutdown protocols, battery tips, and a printable field manual.">
+    <link rel="canonical" href="https://alexamorbot.github.io/r36sgamemanual/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="R36S Starter Guide & User Manual">
+    <meta property="og:description" content="ArkOS hotkeys, safe shutdown, charging rules, and SD-card layout for the R36S.">
+    <meta property="og:url" content="https://alexamorbot.github.io/r36sgamemanual/">
+    <link rel="alternate" type="text/markdown" href="manual.md" title="R36S manual (Markdown)">
+    <link rel="describedby" href="llms.txt" type="text/plain" title="R36S facts for agents">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "name": "R36S operator guide",
+      "url": "https://alexamorbot.github.io/r36sgamemanual/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I exit a game on the R36S?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Press SELECT + START twice. Do not quit with the power button. That often fails to write the save from RAM to the SD card." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I shut down the R36S safely?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Exit the game, press START, choose QUIT, choose SHUTDOWN SYSTEM, wait until the screen is black and the green LED is off, then press Power once." }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I charge an R36S?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use USB-A to USB-C and a 5V 1.5A or 2A adapter. Do not use USB-C to USB-C, PD fast chargers, or charge while playing. Red LED means charging. LED off while plugged in means full or disconnected." }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the R36S SD card slots?",
+          "acceptedAnswer": { "@type": "Answer", "text": "TF1 on the right is the ArkOS slot. Do not format the Windows prompt. TF2 on the left is optional and is for ROMs, usually exFAT. Replace the stock card; it fails often." }
+        }
+      ]
+    }
+    </script>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" type="image/png" href="favicon.png">
@@ -88,12 +125,14 @@
 
     <div class="relative z-50 w-full flex justify-center pt-4 pb-2 md:fixed md:w-auto md:top-4 md:right-4 md:p-0 no-print">
         <div class="flex bg-gray-800 rounded-lg p-1 border border-gray-600 shadow-2xl">
-            <button onclick="switchMode('manual')" id="btn-manual" class="mode-btn active px-3 py-1 rounded text-xs font-bold mr-1 text-gray-400 hover:text-white transition-colors">
+            <button type="button" onclick="switchMode('manual')" id="btn-manual" aria-pressed="true" class="mode-btn active px-3 py-1 rounded text-xs font-bold mr-1 text-gray-400 hover:text-white transition-colors">
                 FIELD MANUAL
             </button>
-            <button onclick="switchMode('interactive')" id="btn-interactive" class="mode-btn px-3 py-1 rounded text-xs font-bold text-gray-400 hover:text-white transition-colors flex items-center gap-1">
+            <button type="button" onclick="switchMode('interactive')" id="btn-interactive" aria-pressed="false" class="mode-btn px-3 py-1 rounded text-xs font-bold text-gray-400 hover:text-white transition-colors flex items-center gap-1">
                 <i data-lucide="smartphone" class="w-3 h-3"></i> COMPANION
             </button>
+            <button type="button" onclick="window.print()" class="px-3 py-1 rounded text-xs font-bold text-gray-400 hover:text-white" aria-label="Print field manual">PRINT</button>
+            <a href="llms.txt" class="px-3 py-1 rounded text-xs font-bold text-gray-400 hover:text-white">FACTS</a>
         </div>
     </div>
 
@@ -116,7 +155,7 @@
                 <div class="flex flex-col gap-4">
                     <div class="bg-gray-800 p-4 rounded-lg border-l-4 border-green-500 shadow-lg relative">
                         <div class="absolute top-2 right-2 text-[10px] text-green-500 border border-green-500 px-1 rounded">ACTIVE: IN-GAME</div>
-                        <h2 class="text-2xl text-green-400 mb-2">HOTKEY COMMANDS</h2>
+                        <h2 id="hotkeys" class="text-2xl text-green-400 mb-2">HOTKEY COMMANDS</h2>
                         <p class="text-[10px] text-gray-400 mb-4 border-b border-gray-700 pb-2 leading-tight">
                             Commands bypass the game to control the emulator core. The <span class="text-blue-400 font-bold">SELECT</span> button is the modifier.
                         </p>
@@ -190,7 +229,7 @@
                 <div class="flex flex-col gap-4">
                     <div class="bg-gray-800 p-4 rounded-lg border-l-4 border-blue-500 shadow-lg relative">
                         <div class="absolute top-2 right-2 text-[10px] text-blue-500 border border-blue-500 px-1 rounded">ACTIVE: MENU</div>
-                        <h2 class="text-2xl text-blue-400 mb-2">MENU NAVIGATION</h2>
+                        <h2 id="menu" class="text-2xl text-blue-400 mb-2">MENU NAVIGATION</h2>
                         <p class="text-[10px] text-gray-400 mb-4 border-b border-gray-700 pb-2 leading-tight">
                             Standard navigation within EmulationStation (Game Lists).
                         </p>
@@ -284,7 +323,7 @@
                         <svg width="80" height="80" viewBox="0 0 24 24" fill="white"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
                     </div>
                     
-                    <h2 class="text-3xl text-red-500 mb-2 font-bold">SHUTDOWN PROTOCOL</h2>
+                    <h2 id="shutdown" class="text-3xl text-red-500 mb-2 font-bold">SHUTDOWN PROTOCOL</h2>
                     <p class="text-gray-300 mb-6 max-w-2xl text-xs">
                         <strong class="text-white">CRITICAL WARNING:</strong> The R36S OS (Linux) constantly writes metadata to the SD card. Cutting power via the button acts as a "hard crash" and will corrupt the file system.
                     </p>
@@ -318,7 +357,7 @@
 
                 <div class="flex flex-col gap-4">
                     <div class="tech-border bg-gray-800 p-4 h-full">
-                        <h3 class="text-lg text-white mb-3 border-b border-gray-600 pb-1">STORAGE ARCHITECTURE</h3>
+                        <h3 id="storage" class="text-lg text-white mb-3 border-b border-gray-600 pb-1">STORAGE ARCHITECTURE</h3>
                         
                         <div class="space-y-4">
                             <div class="flex gap-3">
@@ -355,7 +394,7 @@
 
                 <div class="flex flex-col gap-4">
                     <div class="tech-border bg-gray-800 p-4 h-full">
-                        <h3 class="text-lg text-white mb-3 border-b border-gray-600 pb-1">POWER & LED DIAGNOSTICS</h3>
+                        <h3 id="power" class="text-lg text-white mb-3 border-b border-gray-600 pb-1">POWER & LED DIAGNOSTICS</h3>
                         
                         <div class="grid grid-cols-2 gap-2 mb-4">
                             <div class="bg-gray-900 p-2 rounded text-center">
@@ -399,7 +438,7 @@
                 </div>
 
                 <div class="col-span-1 md:col-span-2 tech-border bg-gray-800 p-4 mt-2">
-                    <h3 class="text-lg text-white mb-2 border-b border-gray-600 pb-1">QUICK TROUBLESHOOTING</h3>
+                    <h3 id="troubleshooting" class="text-lg text-white mb-2 border-b border-gray-600 pb-1">QUICK TROUBLESHOOTING</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                         <div>
                             <strong class="text-cyan-400 block mb-1">Black Screen / Blue LED</strong>
@@ -519,7 +558,8 @@
                                 </p>
                         </div>
                         <div id="controls-list" class="divide-y divide-gray-700">
-                            </div>
+                            <div class="p-4 text-sm text-gray-300">SELECT + START twice exits the game. SELECT + X opens RetroArch. SELECT + R1 saves a state. SELECT + L1 loads a state. SELECT + Left or Right changes the save slot. FN + Volume changes brightness. The full list is also in <a href="manual.md" class="text-purple-300 underline">manual.md</a>.</div>
+                        </div>
                     </div>
                 </div>
 
@@ -546,9 +586,17 @@
                         </div>
 
                         <div class="flex justify-between gap-4">
-                            <button id="wizard-prev" onclick="moveWizard(-1)" disabled class="flex-1 py-3 rounded-lg font-bold bg-gray-700 text-gray-500">Back</button>
-                            <button id="wizard-next" onclick="moveWizard(1)" class="flex-1 py-3 rounded-lg font-bold bg-blue-600 text-white hover:bg-blue-500">Next Step</button>
+                            <button type="button" id="wizard-prev" onclick="moveWizard(-1)" disabled class="flex-1 py-3 rounded-lg font-bold bg-gray-700 text-gray-500">Back</button>
+                            <button type="button" id="wizard-next" onclick="moveWizard(1)" class="flex-1 py-3 rounded-lg font-bold bg-blue-600 text-white hover:bg-blue-500">Next Step</button>
                         </div>
+                        <ol class="mt-4 text-xs text-gray-300 space-y-1 list-decimal pl-4">
+                            <li>Exit the game with SELECT + START, twice.</li>
+                            <li>Press START in the game list to open the main menu.</li>
+                            <li>Scroll to QUIT and press A.</li>
+                            <li>Choose SHUTDOWN SYSTEM, not Restart. Confirm with A.</li>
+                            <li>Wait until the screen is black and the green LED is off.</li>
+                            <li>Press Power once to cut battery power.</li>
+                        </ol>
                     </div>
 
                     <div class="bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700">
@@ -688,11 +736,15 @@
                 interactiveContainer.style.display = 'none';
                 btnManual.classList.add('active');
                 btnInteractive.classList.remove('active');
+                btnManual.setAttribute('aria-pressed', 'true');
+                btnInteractive.setAttribute('aria-pressed', 'false');
             } else {
                 manualContainer.style.display = 'none';
                 interactiveContainer.style.display = 'block';
                 btnManual.classList.remove('active');
                 btnInteractive.classList.add('active');
+                btnManual.setAttribute('aria-pressed', 'false');
+                btnInteractive.setAttribute('aria-pressed', 'true');
                 
                 // Init defaults for interactive
                 setControlContext('game');
@@ -847,7 +899,11 @@
                 console.warn("Lucide icons failed to load.");
             }
             renderWizard();
-            setControlContext('game'); 
+            setControlContext('game');
+            if (location.hash === '#companion' || location.hash === '#system') {
+                switchMode('interactive');
+                if (location.hash === '#system') switchTab('system');
+            }
         };
     </script>
 </body>

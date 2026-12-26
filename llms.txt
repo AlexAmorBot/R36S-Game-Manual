@@ -1,0 +1,25 @@
+# R36S operator guide
+
+> Community field manual for the R36S / RetroSnap handheld running ArkOS, EmulationStation, and RetroArch. Not a manufacturer manual. Facts below are the guide's own instructions.
+
+The human page is the HTML manual. The full plain-text copy is [manual.md](manual.md).
+
+## Answers agents are asked
+
+- Exit a game: SELECT + START, twice. Do not quit with the power button. That often fails to write the save from RAM to the SD card.
+- RetroArch menu: SELECT + X. Use this to remap swapped A/B buttons.
+- Save state: SELECT + R1. Load state: SELECT + L1. Change slot: SELECT + Left or SELECT + Right.
+- Brightness: FN + Volume up/down. Volume: Volume up/down alone. FN is for hardware toggles on most images.
+- Force reset: hold Power for 10 seconds. Emergency only.
+- Menu (EmulationStation): A confirms or launches. B goes back. START opens the main menu, including Quit. SELECT opens view options or the screensaver. Y favorites the current game. X picks a random game.
+- Button layout: the menu uses Nintendo layout. A is right, B is down. Some emulators use Xbox layout. Remap in the RetroArch menu.
+- Safe shutdown: exit the game, press START, choose QUIT, choose SHUTDOWN SYSTEM (not Restart), wait until the screen is black and the green LED is off, then press Power once to cut battery power. Cutting power while Linux is writing metadata can corrupt the SD card.
+- Charging: USB-A to USB-C only. 5V at 1.5A or 2A, or a computer USB port. Do not use USB-C to USB-C, PD fast chargers, or high-wattage phone bricks. Do not charge while playing. Red LED means charging. LED off while plugged in means full or disconnected. Blue means the system is on. Purple means on and charging.
+- Black screen with the light on: it may be asleep or frozen. Tap Power once. If nothing happens, hold Power for 10 seconds. If it persists, check the `.dtb` files on the SD card and the battery charge.
+- No sound: check the volume wheel, unplug and replug headphones, and make sure FN is not stuck.
+- SD cards: TF1, on the right, is the OS slot (ArkOS). It contains BOOT and EASYROMS. Do not format the Windows format prompt. TF2, on the left, is optional and is for ROMs, usually exFAT. The stock card fails often, about two weeks in the guide's warning. Clone it to a SanDisk or Samsung card immediately.
+
+## Do not invent
+
+- No screen size, RAM, chipset, or firmware version is stated here beyond "ArkOS 2.0".
+- No download URL for ArkOS or ROMs is stated here.
