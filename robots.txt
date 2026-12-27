@@ -9,7 +9,7 @@
 #  |   |_   _|    ( Y ) ( A ) |
 #  |     |_|         ( B )    |
 #  |__________________________|
-#       github pages archive
+#       r36sgamemanual.com
 #       plain text: /llms.txt and /manual.md
 
 User-agent: *
